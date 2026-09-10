@@ -1,4 +1,7 @@
-import { getPostBySlug } from "@/content/posts"
+import { getPostBySlug, localize } from "@/content/posts"
+import { t } from "@/lib/i18n"
+import { getLang } from "@/lib/lang"
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -16,13 +19,24 @@ function isoDate(d: string) {
   return parsed.toISOString().slice(0, 10)
 }
 
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const post = getPostBySlug((await params).slug)
+  if (!post) return {}
+  const { title, excerpt } = localize(post, await getLang())
+  return { title, description: excerpt }
+}
+
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params
   const post = getPostBySlug(slug)
   if (!post) notFound()
 
+  const lang = await getLang()
+  const l = t(lang)
+  const { title, excerpt, content, lang: written } = localize(post, lang)
+
   // Strip a leading H1 from the markdown body — the page already renders the title.
-  const body = post.content.replace(/^\s*#\s+[^\n]+\n+/, "")
+  const body = content.replace(/^\s*#\s+[^\n]+\n+/, "")
 
   return (
     <div className="w-full px-4 md:px-6 max-w-[800px] mx-auto py-10 md:py-16 font-mono">
@@ -40,7 +54,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         <div className="relative aspect-[16/9] w-full overflow-hidden border border-border mb-8">
           <Image
             src={post.imageUrl}
-            alt={post.title}
+            alt=""
             fill
             priority
             sizes="(min-width: 800px) 800px, 100vw"
@@ -51,25 +65,31 @@ export default async function BlogPostPage({ params }: PageProps) {
 
       {/* Meta */}
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted-foreground mb-4">
-        {post.categories.map((c, i) => (
-          <span key={i}>{c.toLowerCase()}</span>
+        {post.categories.map(c => (
+          <span key={c}>{l.cat[c]}</span>
         ))}
         <span className="opacity-40">·</span>
-        <span className="text-accent">{post.language}</span>
-        <span className="opacity-40">·</span>
-        <time className="tabular-nums">{isoDate(post.date)}</time>
+        <time dateTime={isoDate(post.date)} className="tabular-nums">
+          {isoDate(post.date)}
+        </time>
+        {written !== lang && (
+          <>
+            <span className="opacity-40">·</span>
+            <span className="text-accent">{l.onlyIn(written)}</span>
+          </>
+        )}
       </div>
 
       {/* Title */}
-      <h1 className="text-3xl md:text-4xl font-medium leading-tight tracking-tight mb-4">
-        {post.title}
+      <h1 lang={written} className="text-3xl md:text-4xl font-medium leading-tight tracking-tight mb-4">
+        {title}
       </h1>
-      <p className="text-base text-muted-foreground leading-relaxed mb-10 max-w-[60ch]">
-        {post.excerpt}
+      <p lang={written} className="text-base text-muted-foreground leading-relaxed mb-10 max-w-[60ch]">
+        {excerpt}
       </p>
 
       {/* Body */}
-      <article className="font-sans text-[15px] leading-[1.75] text-foreground/90">
+      <article lang={written} className="font-sans text-base leading-[1.75]">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
@@ -165,7 +185,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
       <div className="mt-16 pt-6 border-t border-border text-xs text-muted-foreground">
         <Link href="/blog" className="hover:text-accent transition-colors">
-          ← back to ls ../
+          ← {l.back}: ls ../
         </Link>
       </div>
     </div>

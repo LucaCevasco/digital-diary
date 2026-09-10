@@ -1,5 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
+import { t, type Lang } from "@/lib/i18n"
+import { getLang } from "@/lib/lang"
 
 type Contact = { key: string; label: string; href: string; external?: boolean }
 type Job = { from: string; to: string; org: string; role: string; body: string }
@@ -21,7 +23,6 @@ const contacts: Contact[] = [
   { key: "twitter  ", label: "@tlzip", href: "https://x.com/tlzip", external: true },
   { key: "linkedin ", label: "in/lucacevasco", href: "https://www.linkedin.com/in/lucacevasco/", external: true },
   { key: "email    ", label: "thelucazip@gmail.com", href: "mailto:thelucazip@gmail.com" },
-  { key: "resume   ", label: "./resume.pdf", href: "/resume.pdf", external: true },
 ]
 
 const experience: Job[] = [
@@ -221,7 +222,10 @@ function ProjectCard({ p }: { p: Project }) {
   return <div className={className}>{inner}</div>
 }
 
-export default function MePage() {
+export default async function MePage() {
+  const lang: Lang = await getLang()
+  const l = t(lang)
+
   return (
     <div className="w-full px-4 md:px-6 max-w-[900px] mx-auto py-12 md:py-16 font-mono space-y-12">
       {/* Header */}
@@ -234,7 +238,7 @@ export default function MePage() {
             luca cevasco
           </h1>
           <p className="text-sm text-muted-foreground max-w-[60ch] leading-relaxed">
-            software engineer - working on blockchain, some mobile, and AI projects.
+            {l.role}
           </p>
         </div>
         <div className="relative h-32 w-32 border border-border overflow-hidden shrink-0">
@@ -250,16 +254,11 @@ export default function MePage() {
         </div>
       </div>
 
-      <Section title="synopsis">
-        <p className="text-sm leading-relaxed max-w-[70ch]">
-          builder. focused on the connective tissue between decentralized systems and
-          the surfaces people actually touch — wallets, social feeds, transcription
-          bots, bridges. typescript & solidity by day; reading, writing, and
-          collecting old books by night.
-        </p>
+      <Section title={l.sections.synopsis}>
+        <p className="text-sm leading-relaxed max-w-[70ch]">{l.bio}</p>
       </Section>
 
-      <Section title="contact">
+      <Section title={l.sections.contact}>
         <ul className="space-y-1 text-sm">
           {contacts.map(c => (
             <li key={c.href} className="flex flex-wrap items-baseline gap-x-2">
@@ -277,7 +276,7 @@ export default function MePage() {
         </ul>
       </Section>
 
-      <Section title="experience">
+      <Section title={l.sections.experience}>
         <ul className="space-y-5 text-sm">
           {experience.map((j, i) => (
             <li key={i} className="grid gap-1 md:grid-cols-[8rem_1fr]">
@@ -297,7 +296,7 @@ export default function MePage() {
         </ul>
       </Section>
 
-      <Section title="academic">
+      <Section title={l.sections.academic}>
         <ul className="space-y-5 text-sm">
           {academic.map((a, i) => (
             <li key={i}>
@@ -312,7 +311,7 @@ export default function MePage() {
         </ul>
       </Section>
 
-      <Section title="projects">
+      <Section title={l.sections.projects}>
         <div className="grid gap-4 sm:grid-cols-2 text-sm">
           {projects.map(p => (
             <ProjectCard key={p.name} p={p} />
@@ -325,7 +324,7 @@ export default function MePage() {
               <span className="text-foreground">{p.name}</span>
               <span className="text-muted-foreground">·</span>
               <span className="text-muted-foreground leading-relaxed">{p.body}</span>
-              <span className="text-xs text-muted-foreground/70">{p.stack}</span>
+              <span className="text-xs text-muted-foreground">{p.stack}</span>
             </li>
           ))}
         </ul>

@@ -4,6 +4,8 @@ import { Inter, Geist_Mono } from "next/font/google"
 import "./globals.css"
 import Navigation from "@/components/navigation"
 import ThemeProvider from "@/components/theme-provider"
+import { getLang } from "@/lib/lang"
+import { t } from "@/lib/i18n"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -16,23 +18,25 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "tlzip",
-  description: "a feed of half-formed ideas - technology and human experience.",
+  title: { default: "tlzip", template: "%s · tlzip" },
+  description: "luca cevasco — notes on books, history and software.",
 }
 
 const buildDate = new Date().toISOString().slice(0, 10)
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const lang = await getLang()
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={lang} suppressHydrationWarning>
       <body className={`${inter.variable} ${geistMono.variable} font-mono bg-background text-foreground antialiased`}>
         <ThemeProvider>
           <div className="min-h-screen flex flex-col">
-            <Navigation />
+            <Navigation lang={lang} />
             <main className="flex-1">{children}</main>
             <footer className="border-t border-border mt-16">
               <div className="max-w-[1400px] mx-auto px-4 md:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
@@ -41,15 +45,13 @@ export default function RootLayout({
                 <span className="opacity-40">·</span>
                 <span>~/tlzip</span>
                 <span className="opacity-40">·</span>
-                <span>UTF-8</span>
-                <span className="opacity-40">·</span>
-                <span>main</span>
+                <span>{t(lang).by} luca cevasco</span>
                 <span className="opacity-40">·</span>
                 <span>{buildDate}</span>
                 <span className="ml-auto flex items-center gap-4">
                   <a href="/feed.xml" className="hover:text-accent transition-colors">/feed.xml</a>
                   <a href="https://github.com/LucaCevasco" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">gh</a>
-                  <span>© {new Date().getFullYear()} luca cevasco</span>
+                  <span>© {new Date().getFullYear()}</span>
                 </span>
               </div>
             </footer>
