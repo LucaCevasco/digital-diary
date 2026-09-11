@@ -20,9 +20,11 @@ export default async function Home() {
           <h1 className="font-mono text-5xl sm:text-6xl md:text-7xl font-medium tracking-tight lowercase">
             <span className="caret">tlzip</span>
           </h1>
-          <p className="font-mono text-base md:text-lg text-muted-foreground max-w-[60ch] leading-relaxed">
-            {l.tagline}
-          </p>
+          {l.tagline && (
+            <p className="font-mono text-base md:text-lg text-muted-foreground max-w-[60ch] leading-relaxed">
+              {l.tagline}
+            </p>
+          )}
           <p className="font-mono text-sm text-muted-foreground">
             {l.by}{" "}
             <Link href="/me" className="text-foreground hover:text-accent transition-colors">
