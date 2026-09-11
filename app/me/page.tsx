@@ -16,6 +16,8 @@ type Project = {
   linkLabel?: string
   image?: string
   imageAlt?: string
+  /** A live demo gif/animation rather than a screenshot. */
+  demo?: boolean
 }
 
 const contacts: Contact[] = [
@@ -75,6 +77,32 @@ const academic = [
 ]
 
 const projects: Project[] = [
+  {
+    name: "pietro",
+    year: "2026",
+    tagline: "an AI tamagotchi you can talk to, on an ESP32-S3",
+    body: "A small Lovecraftian creature living on a 1.54\" e-paper display. Say its name and it wakes, records until you stop talking, thinks, answers out loud, then waits a couple of seconds in case you keep going. The trigger never leaves the chip: \"Pietro\" is not a phrase anyone ships a wake-word model for, so it runs MultiNet speech-command recognition with the name registered at runtime — 3MB of flash traded for a custom name. Replies stream back as raw 24kHz PCM and are resampled in fixed point, so he starts speaking before the sentence finishes downloading.",
+    stack: ["C", "ESP-IDF", "ESP32-S3", "esp-sr", "OpenAI"],
+    metric: "wake word + VAD fully on-device · every frame drawn by the firmware",
+    href: "https://github.com/LucaCevasco/pietro-computer",
+    linkLabel: "github",
+    image: "/images/projects/pietro.gif",
+    imageAlt: "Pietro cycling through his idle, listening, thinking and speaking states on the e-paper display",
+    demo: true,
+  },
+  {
+    name: "meme garden",
+    year: "2026",
+    tagline: "a petri dish for ideas — memes that spread, mutate, and rewrite their host",
+    body: "Agents on a grid eat, move, share, attack, imitate and reproduce. They also carry bounded symbolic memes — rules like \"share food with a hungry ally\" — that copy to their neighbours, mutate, and recombine, every one traceable back through its lineage to a founding starter. Carrying a rule changes how its host behaves, so which strategy wins is not decided in advance; there is deliberately no LLM in the tick loop, just finite enums, which keeps a run bit-identical across reruns of the same seed.",
+    stack: ["Rust", "ratatui", "Simulation", "Determinism"],
+    metric: "cooperation wins 11/16 seeds with food abundant, 1/16 under scarcity",
+    href: "https://github.com/LucaCevasco/MemeGarden",
+    linkLabel: "github",
+    image: "/images/projects/meme-garden.webp",
+    imageAlt: "Meme Garden — the terminal UI mid-simulation, the world on the left and meme prevalence charted on the right",
+    demo: true,
+  },
   {
     name: "silk monad",
     year: "2026",
@@ -176,8 +204,12 @@ function ProjectCard({ p }: { p: Project }) {
             alt={p.imageAlt ?? p.name}
             fill
             sizes="(max-width: 768px) 100vw, 440px"
-            unoptimized={p.image.endsWith(".svg")}
-            className="object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500"
+            unoptimized={p.demo || p.image.endsWith(".svg")}
+            className={
+              p.demo
+                ? "object-contain transition-all duration-500"
+                : "object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500"
+            }
           />
         </div>
       )}
