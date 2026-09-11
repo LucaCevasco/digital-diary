@@ -2,7 +2,9 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter, Geist_Mono } from "next/font/google"
 import "./globals.css"
+import { Suspense } from "react"
 import Navigation from "@/components/navigation"
+import { NowBar } from "@/components/now-bar"
 import ThemeProvider from "@/components/theme-provider"
 import { getLang } from "@/lib/lang"
 import { t } from "@/lib/i18n"
@@ -37,6 +39,9 @@ export default async function RootLayout({
         <ThemeProvider>
           <div className="min-h-screen flex flex-col">
             <Navigation lang={lang} />
+            <Suspense fallback={null}>
+              <NowBar lang={lang} />
+            </Suspense>
             <main className="flex-1">{children}</main>
             <footer className="border-t border-border mt-16">
               <div className="max-w-[1400px] mx-auto px-4 md:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">

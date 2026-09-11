@@ -34,9 +34,11 @@ export default async function BlogPage({
         <h1 className="font-mono text-4xl md:text-5xl font-medium lowercase tracking-tight">
           blog
         </h1>
-        <p className="font-mono text-sm text-muted-foreground max-w-[60ch] leading-relaxed">
-          {l.blogIntro}
-        </p>
+        {l.blogIntro && (
+          <p className="font-mono text-sm text-muted-foreground max-w-[60ch] leading-relaxed">
+            {l.blogIntro}
+          </p>
+        )}
       </header>
 
       <div className="status-rule mb-4">
