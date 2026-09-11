@@ -11,7 +11,7 @@ export const isLang = (v: unknown): v is Lang => v === 'en' || v === 'es'
 const dict = {
   en: {
     tagline:
-      'i try read a lot and write about it when something sticks.',
+      '',
     by: 'by',
     featured: 'featured',
     index: 'index',
@@ -46,7 +46,7 @@ const dict = {
   },
   es: {
     tagline:
-      'intento leer bastante y escribo cuando un tema me impacta.',
+      '',
     by: 'por',
     featured: 'destacados',
     index: 'índice',
