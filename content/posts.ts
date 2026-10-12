@@ -24,6 +24,114 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    id: '6',
+    slug: 'panico-ingenieros-olvidaron-crear',
+    date: '2026-10-12',
+    categories: ['technology', 'thinking'],
+    imageUrl: '/images/posts/melencolia-durero.webp',
+    featured: true,
+    body: {
+      es: {
+        title: 'El pánico de los ingenieros que olvidaron qué significa crear',
+        excerpt: 'Algunas personas que hacían solo copy paste de requerimientos están descubriendo que el valor nunca estuvo ahí. La automatización nos librará de lo mecánico y nos devolverá lo humano.',
+        content: `Estamos viendo un pánico general en la creación de contenido ingenieril y científico, y esto se está viendo inclusive en la matemática. Hasta llegué a leer personas preocupadas porque la matemática podría no existir más en 50 años.
+
+Me pregunto, para esas personas, ¿qué significaba la matemática en primer lugar? Como para los ingenieros de software que se preocupan por su trabajo… ¿qué significaba crear software en primer lugar?
+
+Me sorprende la falta de comprensión que muchos parecen tener de su propia profesión. Se habla de lo que hacemos como si fuera un trabajo puramente lógico, como si el único propósito de un matemático fuera demostrar teoremas o el de un ingeniero producir software que cumpla determinadas especificaciones. Y si mañana una máquina puede hacer eso más rápido y más barato, entonces pareciera que ya no queda nada por hacer.
+
+Pero, como muchos matemáticos (todavía) recuerdan, el pensamiento racional puede ir desde la punta más científica y empírica posible hasta la punta más humanista y artística que existe. Prácticamente, estamos frente a disciplinas donde la intervención humana ES parte del sabor que buscamos. No programamos solamente pensando en un *outcome*, hay un camino que queremos recorrer de manera bella. No buscamos solamente nuevas *proofs* matemáticas, buscamos elegancia, comprensión y dirección.
+
+Una demostración matemática puede ser completamente correcta y, aun así, no resultar particularmente interesante. Otra puede llegar exactamente a la misma conclusión, pero hacerlo de una manera que nos permita comprender relaciones que antes no veíamos. Lo mismo pasa con el software. Dos sistemas pueden resolver exactamente el mismo problema, y aun así representar ideas completamente diferentes sobre cómo resolverlo, qué priorizar y qué posibilidades dejar abiertas.
+
+En definitiva, no estamos solamente resolviendo problemas. Muchas veces estamos decidiendo cuáles vale la pena resolver, y esa decisión también es parte de la creación.
+
+> These future mathematicians will have much to do. After all, Litt added, “there’s no amount of well-writtenness that lets you understand math.” They’ll have to rewrite AI proofs, find more elegant arguments, come up with theories and frameworks and definitions, ask questions, formulate new conjectures, develop a sense of what’s interesting and important. They’ll be the ones building research programs, creating communities around certain ideas, and passing that knowledge on to others. (I am reminded of the literary theorist Roland Barthes’ famous 1967 essay “The Death of the Author,” in which he argues that it is the reader, and not the writer, who has ultimate control and agency in actively creating a work’s meaning.)
+>
+> — *Is AI the End of Math as We Know It?*, Quanta Magazine
+
+Citando esto, recuerdo cómo Borges mismo decía (parafraseando a mi manera e interpretación) que hay prácticamente la misma cantidad de libros que lectores dispuestos a sentirse interpelados. Creía firmemente que la interpretación del lector cambia el libro. En su cuento *Pierre Menard, autor del Quijote*, Borges ilustra esto a la perfección. Menard escribe, palabra por palabra, fragmentos del *Quijote* de Cervantes en el siglo XX. Borges argumenta que, aunque el texto es exactamente idéntico, el Quijote de Menard resulta mucho más rico y complejo porque se lee desde un contexto histórico, filosófico y literario totalmente distinto.
+
+Y creo que esto tiene muchísimo que ver con lo que estamos viviendo. Si dos textos idénticos pueden significar cosas diferentes, ¿por qué pensaríamos que el valor de crear software está únicamente en el código producido? ¿Por qué reduciríamos la matemática a la cantidad de teoremas demostrados?
+
+Incluso si una IA pudiera producir el mismo resultado que nosotros, todavía quedaría todo un mundo de interpretación alrededor de ese resultado. Qué hacemos con él, cómo lo entendemos, por qué nos interesa, cómo lo relacionamos con otros problemas y qué nuevas preguntas nos permite hacer.
+
+Entiendo que un matemático que pasaba sus días copiando y pegando inferencias de un lado a otro no necesariamente sienta esto, o que un programador que solamente movía cajas de CSS según el diseño dado piense que está acabado. Pero creo que el problema está en haber reducido la profesión a esas tareas en primer lugar. Me cuesta entender que confundamos la automatización de esas tareas con la desaparición de la disciplina misma. La profesión, como con la interpretación de un libro, pasa también por darle tu camino, tu elegancia, a la solución del problema buscado. Y muchas veces, inclusive, por darte cuenta de que el problema que te pidieron resolver no era realmente el problema que valía la pena resolver.
+
+No soy necio, sé que estamos en empresas, buscamos revenue y minimizar costos. No pienso que estemos haciendo cuadros de arte. También sé que una cosa es que la ingeniería siga teniendo valor como actividad humana y otra muy distinta es que el mercado siga necesitando la misma cantidad de ingenieros. No creo que haya garantías en ese sentido, ni que la creatividad por sí sola asegure un puesto de trabajo.
+
+Pero sí creo genuinamente que todo lo que estemos haciendo como ingenieros que tenga un impacto medianamente importante necesita elegancia, necesita creatividad y, sobre todo, dirección humana. Inherentemente lo buscamos como consumidores, como creadores y como parte de la sociedad.
+
+¿Cuántas copias de Coinbase se podrían *vibecodear* en unos días? ¿Cuántos Minecraft dentro de Skyrim? Podemos generar infinitas variaciones de cosas que ya conocemos, pero eso no significa que estemos creando algo interesante. Como consumidores, muchas de esas cosas no nos generan más que un par de minutos de contenido basura en formato short. No necesariamente estamos agregando valor por el simple hecho de producir más.
+
+Y tampoco digo que una IA no pueda crear algo bello o interesante. Seguramente pueda, y probablemente cada vez mejor. Pero eso no elimina nuestra capacidad de interpretar, de elegir qué nos interpela y de construir a partir de eso. El hecho de que una máquina pueda producir una solución no significa que hayamos perdido el interés en explorarla nosotros mismos, ni que todas las soluciones posibles sean igualmente valiosas.
+
+Por último, para todos mis compañeros preocupados por la profesión, les recomiendo que busquen su propia filosofía, que encuentren qué los interpela y cómo eso puede interpelar a otros, que interpreten el producto que están construyendo. Que no se limiten a implementar funcionalidades, sino que intenten entender qué están construyendo, para quién y por qué. Que aporten algo propio al proceso.
+
+No tengo ninguna duda de que esa diversidad de perspectivas es necesaria para construir mejores productos. No sé si el mercado siempre la va a compensar, pero sí creo que es una de las mejores maneras que tenemos de seguir generando valor, y de disfrutar un poco más lo que hacemos en el camino.
+
+Nunca se pudieron resolver problemas a la velocidad actual. Se está abriendo frente a nosotros un abanico de posibilidades que hace unos años hubiera sido impensable y, aun así, la voluntad y la motivación parecen estar tocando pisos mínimos.
+
+Y quizás ahí esté lo más extraño de todo esto. Tenemos más herramientas que nunca para crear y, sin embargo, pareciera que estamos perdiendo las ganas de hacerlo. Como si el hecho de poder llegar más rápido a un resultado nos hiciera olvidar por qué queríamos llegar ahí en primer lugar.
+
+Propongo volver a jugar, volver a enamorarse del proceso de creación. Aprovechar que ahora podemos construir cosas que antes parecían imposibles, hacernos nuevas preguntas, probar ideas absurdas, equivocarnos, encontrar caminos que nadie nos pidió recorrer.
+
+Porque si algo nos permite esta nueva capacidad de resolver problemas, es justamente tener más espacio para elegir cuáles queremos resolver y cómo queremos hacerlo.
+
+Y bloque a bloque, creo que todos podemos construir un panorama mucho más bello.`,
+      },
+      en: {
+        title: 'The panic of engineers who forgot what it means to create',
+        excerpt: 'Some people who were only copy-pasting requirements are discovering that the value was never there. Automation will free us from the mechanical and give us back the human.',
+        content: `We are seeing a general panic around engineering and scientific work, and it is showing up even in mathematics. I have even read people worried that mathematics might no longer exist in 50 years.
+
+I wonder, for those people, what did mathematics mean in the first place? Same for the software engineers worried about their jobs… what did creating software mean in the first place?
+
+I am surprised by how little understanding many seem to have of their own profession. We talk about what we do as if it were purely logical work, as if the only purpose of a mathematician were to prove theorems, or of an engineer to produce software that meets certain specifications. And if tomorrow a machine can do that faster and cheaper, then it seems there is nothing left to do.
+
+But, as many mathematicians (still) remember, rational thought can range from the most scientific and empirical end possible to the most humanistic and artistic end there is. We are practically dealing with disciplines where human intervention IS part of the flavor we are after. We don't program thinking only about an *outcome*; there is a path we want to walk beautifully. We don't look only for new mathematical *proofs*; we look for elegance, understanding and direction.
+
+A mathematical proof can be completely correct and still not be particularly interesting. Another can reach exactly the same conclusion, but in a way that lets us understand relationships we couldn't see before. The same happens with software. Two systems can solve exactly the same problem and still represent completely different ideas about how to solve it, what to prioritize and which possibilities to leave open.
+
+In the end, we are not just solving problems. Often we are deciding which ones are worth solving, and that decision is also part of creating.
+
+> These future mathematicians will have much to do. After all, Litt added, “there’s no amount of well-writtenness that lets you understand math.” They’ll have to rewrite AI proofs, find more elegant arguments, come up with theories and frameworks and definitions, ask questions, formulate new conjectures, develop a sense of what’s interesting and important. They’ll be the ones building research programs, creating communities around certain ideas, and passing that knowledge on to others. (I am reminded of the literary theorist Roland Barthes’ famous 1967 essay “The Death of the Author,” in which he argues that it is the reader, and not the writer, who has ultimate control and agency in actively creating a work’s meaning.)
+>
+> — *Is AI the End of Math as We Know It?*, Quanta Magazine
+
+Quoting this, I remember how Borges himself said (paraphrasing in my own way and interpretation) that there are practically as many books as there are readers willing to be challenged by them. He firmly believed that the reader's interpretation changes the book. In his story *Pierre Menard, Author of the Quixote*, Borges illustrates this perfectly. Menard writes, word for word, fragments of Cervantes' *Quixote* in the 20th century. Borges argues that, even though the text is exactly identical, Menard's Quixote is far richer and more complex because it is read from a completely different historical, philosophical and literary context.
+
+And I think this has a lot to do with what we are living through. If two identical texts can mean different things, why would we think the value of creating software lies only in the code produced? Why would we reduce mathematics to the number of theorems proven?
+
+Even if an AI could produce the same result as us, there would still be a whole world of interpretation around that result. What we do with it, how we understand it, why it interests us, how we relate it to other problems and what new questions it lets us ask.
+
+I understand that a mathematician who spent their days copying and pasting inferences from one place to another might not feel this, or that a programmer who only moved CSS boxes around according to a given design might think they're done for. But I believe the problem lies in having reduced the profession to those tasks in the first place. I find it hard to understand how we confuse the automation of those tasks with the disappearance of the discipline itself. The profession, as with interpreting a book, is also about giving your own path, your own elegance, to the solution of the problem at hand. And often, even, about realizing that the problem you were asked to solve wasn't really the problem worth solving.
+
+I'm not naive; I know we work at companies, we chase revenue and try to minimize costs. I don't think we're painting works of art. I also know that it's one thing for engineering to keep its value as a human activity and quite another for the market to keep needing the same number of engineers. I don't think there are guarantees there, nor that creativity alone secures a job.
+
+But I genuinely believe that anything we do as engineers with a reasonably meaningful impact needs elegance, needs creativity and, above all, human direction. We inherently seek it as consumers, as creators and as part of society.
+
+How many Coinbase clones could be *vibecoded* in a few days? How many Minecrafts inside Skyrim? We can generate infinite variations of things we already know, but that doesn't mean we are creating something interesting. As consumers, many of those things give us nothing more than a couple of minutes of junk content in short-video format. We are not necessarily adding value just by producing more.
+
+Nor am I saying an AI can't create something beautiful or interesting. It surely can, and probably better and better. But that doesn't take away our ability to interpret, to choose what speaks to us and to build from there. The fact that a machine can produce a solution doesn't mean we've lost interest in exploring it ourselves, nor that every possible solution is equally valuable.
+
+Finally, to all my colleagues worried about the profession: I recommend you find your own philosophy, find what speaks to you and how that can speak to others, interpret the product you're building. Don't limit yourselves to implementing features; try to understand what you're building, for whom and why. Bring something of your own to the process.
+
+I have no doubt that this diversity of perspectives is necessary to build better products. I don't know if the market will always reward it, but I do believe it is one of the best ways we have to keep generating value, and to enjoy what we do a little more along the way.
+
+Problems have never been solvable at today's speed. A range of possibilities is opening up in front of us that would have been unthinkable a few years ago and, even so, will and motivation seem to be hitting rock bottom.
+
+And maybe that's the strangest part of all this. We have more tools than ever to create and yet it seems we are losing the desire to do it. As if being able to reach a result faster made us forget why we wanted to get there in the first place.
+
+I propose we go back to playing, to falling in love with the process of creating again. To take advantage of the fact that we can now build things that once seemed impossible, ask ourselves new questions, try absurd ideas, make mistakes, find paths nobody asked us to walk.
+
+Because if this new capacity to solve problems gives us anything, it's precisely more room to choose which ones we want to solve and how we want to solve them.
+
+And block by block, I believe we can all build a much more beautiful landscape.`,
+      },
+    },
+  },
+  {
     id: '5',
     slug: 'fin-de-la-eternidad-asimov-viajes-tiempo',
     date: '2026-06-03',
