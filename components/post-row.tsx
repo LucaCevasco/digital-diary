@@ -1,27 +1,19 @@
 import Link from "next/link"
 import { localize, type Post } from "@/content/posts"
 import { t, type Lang } from "@/lib/i18n"
-import { isoDate } from "./post-card"
 
-/** One line per post — the `ls` view. */
 export function PostRow({ post, lang }: { post: Post; lang: Lang }) {
   const { title, lang: written } = localize(post, lang)
-  const l = t(lang)
-
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group flex items-baseline gap-3 border-t border-border first:border-t-0 py-2.5 font-mono text-sm hover:bg-card transition-colors"
+      className="flex flex-col gap-x-5 gap-y-1 border-t border-border py-3.5 text-sm first:border-t-0 hover:text-accent sm:flex-row sm:items-baseline"
     >
-      <time dateTime={isoDate(post.date)} className="text-xs text-muted-foreground tabular-nums shrink-0">
-        {isoDate(post.date)}
-      </time>
-      <span lang={written} className="truncate text-foreground group-hover:text-accent transition-colors">
-        {title}
+      <span className="flex shrink-0 items-baseline gap-3 text-xs text-muted-foreground sm:contents">
+        <time dateTime={post.date}>{post.date}</time>
+        {written !== lang && <span className="sm:order-last sm:ml-auto">{t(lang).onlyIn(written)}</span>}
       </span>
-      <span className="ml-auto hidden shrink-0 text-xs text-muted-foreground sm:inline">
-        {post.categories.map(c => l.cat[c]).join(" ")}
-      </span>
+      <span lang={written}>{title}</span>
     </Link>
   )
 }

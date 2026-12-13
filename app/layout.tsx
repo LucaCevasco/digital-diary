@@ -21,10 +21,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: { default: "tlzip", template: "%s · tlzip" },
-  description: "luca cevasco — notes on books, history and software.",
+  description: "luca cevasco — software experiments and essays on books, history and machines.",
+  alternates: { types: { "application/rss+xml": "/feed.xml" } },
 }
-
-const buildDate = new Date().toISOString().slice(0, 10)
 
 export default async function RootLayout({
   children,
@@ -44,20 +43,10 @@ export default async function RootLayout({
             </Suspense>
             <main className="flex-1">{children}</main>
             <footer className="border-t border-border mt-16">
-              <div className="max-w-[1400px] mx-auto px-4 md:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
-                <span className="text-accent">●</span>
-                <span>NORMAL</span>
-                <span className="opacity-40">·</span>
-                <span>~/tlzip</span>
-                <span className="opacity-40">·</span>
-                <span>{t(lang).by} luca cevasco</span>
-                <span className="opacity-40">·</span>
-                <span>{buildDate}</span>
-                <span className="ml-auto flex items-center gap-4">
-                  <a href="/feed.xml" className="hover:text-accent transition-colors">/feed.xml</a>
-                  <a href="https://github.com/LucaCevasco" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">gh</a>
-                  <span>© {new Date().getFullYear()}</span>
-                </span>
+              <div className="page-width flex flex-wrap items-center gap-4 py-5 text-xs text-muted-foreground">
+                <a href="/me" className="mr-auto hover:text-accent">tlzip {t(lang).by} luca cevasco</a>
+                <a href="/feed.xml" className="hover:text-accent">rss</a>
+                <a href="https://github.com/LucaCevasco" className="hover:text-accent">github</a>
               </div>
             </footer>
           </div>

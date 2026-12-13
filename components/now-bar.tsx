@@ -14,7 +14,7 @@ function Entry({
   children: React.ReactNode
 }) {
   return (
-    <span className="flex items-baseline gap-2 min-w-0">
+    <span className="flex max-w-full items-baseline gap-2 min-w-0">
       <span className="text-accent shrink-0">{glyph}</span>
       <span className="shrink-0">{label}</span>
       {children}
@@ -33,7 +33,7 @@ function BookLink({ book }: { book: Book }) {
       >
         {book.title}
       </Link>
-      {book.author && <span className="truncate">— {book.author}</span>}
+      {book.author && <span className="hidden truncate md:inline">— {book.author}</span>}
     </>
   )
 }
@@ -46,7 +46,7 @@ export async function NowBar({ lang }: { lang: Lang }) {
   const l = t(lang)
   return (
     <div className="border-b border-border bg-card/40">
-      <div className="max-w-[1400px] mx-auto px-4 md:px-6 py-2 flex flex-wrap items-baseline gap-x-6 gap-y-1 font-mono text-xs text-muted-foreground">
+      <div className="page-width py-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
         {watching && (
           <Entry glyph="▶" label={l.watching}>
             <Link
@@ -59,7 +59,7 @@ export async function NowBar({ lang }: { lang: Lang }) {
               {watching.year && ` (${watching.year})`}
             </Link>
             {watching.rating && (
-              <span className="text-accent shrink-0" aria-label={`${watching.rating} out of 5`}>
+              <span className="text-accent shrink-0" aria-label={`${watching.rating} / 5`}>
                 {stars(watching.rating)}
               </span>
             )}

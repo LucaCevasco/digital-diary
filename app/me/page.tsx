@@ -1,364 +1,182 @@
 import Image from "next/image"
 import Link from "next/link"
+import { experiments, otherProjects, products, type Project } from "@/content/projects"
 import { t, type Lang } from "@/lib/i18n"
 import { getLang } from "@/lib/lang"
 
-type Contact = { key: string; label: string; href: string; external?: boolean }
-type Job = { from: string; to: string; org: string; role: string; body: string }
-type Project = {
-  name: string
-  year: string
-  tagline: string
-  body: string
-  stack: string[]
-  metric?: string
-  href?: string
-  linkLabel?: string
-  image?: string
-  imageAlt?: string
-  /** A live demo gif/animation rather than a screenshot. */
-  demo?: boolean
-}
-
-const contacts: Contact[] = [
-  { key: "github   ", label: "LucaCevasco", href: "https://github.com/LucaCevasco", external: true },
-  { key: "twitter  ", label: "@tlzip", href: "https://x.com/tlzip", external: true },
-  { key: "linkedin ", label: "in/lucacevasco", href: "https://www.linkedin.com/in/lucacevasco/", external: true },
-  { key: "email    ", label: "thelucazip@gmail.com", href: "mailto:thelucazip@gmail.com" },
+const contacts = [
+  { label: "github", href: "https://github.com/LucaCevasco" },
+  { label: "twitter", href: "https://x.com/tlzip" },
+  { label: "linkedin", href: "https://www.linkedin.com/in/lucacevasco/" },
+  { label: "thelucazip@gmail.com", href: "mailto:thelucazip@gmail.com" },
 ]
 
-const experience: Job[] = [
+const experience = [
   {
-    from: "2025", to: "now", org: "globalstake", role: "software engineer",
-    body: "Bare-metal staking crypto platform. Building consumer-facing product surfaces. Remote.",
+    years: "2025—", org: "GlobalStake",
+    en: "Software engineer. Building the parts of a bare-metal staking platform that people use directly.",
+    es: "Ingeniero de software. Desarrollo las interfaces de una plataforma de staking sobre servidores propios.",
   },
   {
-    from: "2022", to: "2025", org: "rather labs", role: "blockchain & fullstack",
-    body: "Versatile engineer across projects of all sizes. Continuous product improvement, sales engineering on AI projects, technical scoping & estimation.",
+    years: "2022—2025", org: "Rather Labs",
+    en: "Blockchain and full-stack engineering. Scoped AI projects with clients and estimated what it would take to build them.",
+    es: "Desarrollo full stack y blockchain. Definí con clientes el alcance y las estimaciones de proyectos de IA.",
   },
   {
-    from: "2022", to: "2025", org: "transcribeme", role: "fullstack (1M+ users)",
-    body: "WhatsApp & Telegram transcription bot, AI summarization, TranscribeGo checkout & integrations. 2023 LaNacion + VISA innovation prize.",
+    years: "2022—2025", org: "TranscribeMe",
+    en: "Full-stack work on the WhatsApp and Telegram bot, then checkout and integrations for TranscribeGo.",
+    es: "Desarrollo full stack del bot de WhatsApp y Telegram. Después, pagos e integraciones para TranscribeGo.",
   },
   {
-    from: "2021", to: "2022", org: "settle network · ping (YC S22)", role: "mobile",
-    body: "Hybrid mobile app for Ping (USD account, wire, crypto, invoicing). CI/CD via GitHub Actions, native modules, team guidelines.",
+    years: "2021—2022", org: "Settle Network · Ping (YC S22)",
+    en: "Led the React Native app, including native modules, CI/CD and the team's development guidelines.",
+    es: "Lideré el desarrollo de la app en React Native, los módulos nativos, el CI/CD y las guías del equipo.",
   },
   {
-    from: "2021", to: "2021", org: "antorcha digital", role: "react native lead",
-    body: "Led RN hybrid app development in TypeScript. Architecture and key technical decisions.",
+    years: "2021", org: "Antorcha Digital",
+    en: "Led the team building a hybrid app in React Native and TypeScript.",
+    es: "Lideré el equipo que desarrolló una app híbrida en React Native y TypeScript.",
   },
   {
-    from: "2021", to: "2021", org: "kovix", role: "fullstack",
-    body: "TypeScript microservices project with NestJS and Angular.",
+    years: "2021", org: "Kovix",
+    en: "Built TypeScript microservices with NestJS and a frontend in Angular.",
+    es: "Desarrollé microservicios en TypeScript con NestJS y un frontend en Angular.",
   },
   {
-    from: "2020", to: "2021", org: "rather labs", role: "mobile & frontend",
-    body: "RN social network with JWT, Context, Redux. Next.js + Material UI + SSR with product focus.",
+    years: "2020—2021", org: "Rather Labs",
+    en: "Worked on a social network in React Native and web interfaces in Next.js.",
+    es: "Trabajé en una red social en React Native e interfaces web en Next.js.",
   },
 ]
 
-const academic = [
+const education = [
   {
-    title: "computer engineering",
-    org: "UADE · current",
-    body: "Hardware/software integration, theoretical foundations and practical applications.",
+    en: "Computer engineering at UADE, in progress.",
+    es: "Ingeniería en Informática en UADE, en curso.",
   },
   {
-    title: "ai research project",
-    org: "research contributor",
-    body: "Contributed to algorithm development, data analysis, and evaluation metrics for ML approaches.",
+    en: "Contributed algorithms, data analysis and evaluation metrics to an AI research project.",
+    es: "Colaboré en un proyecto de investigación en IA con algoritmos, análisis de datos y métricas de evaluación.",
   },
   {
-    title: "continuing education",
-    org: "self-directed",
-    body: "Blockchain architecture, decentralized systems, advanced AI applications.",
+    en: "I study blockchain architecture, decentralized systems and applied AI on my own.",
+    es: "Por mi cuenta estudio arquitectura blockchain, sistemas descentralizados e IA aplicada.",
   },
 ]
 
-const projects: Project[] = [
-  {
-    name: "pietro",
-    year: "2026",
-    tagline: "an AI tamagotchi you can talk to, on an ESP32-S3",
-    body: "A small Lovecraftian creature living on a 1.54\" e-paper display. Say its name and it wakes, records until you stop talking, thinks, answers out loud, then waits a couple of seconds in case you keep going. The trigger never leaves the chip: \"Pietro\" is not a phrase anyone ships a wake-word model for, so it runs MultiNet speech-command recognition with the name registered at runtime — 3MB of flash traded for a custom name. Replies stream back as raw 24kHz PCM and are resampled in fixed point, so he starts speaking before the sentence finishes downloading.",
-    stack: ["C", "ESP-IDF", "ESP32-S3", "esp-sr", "OpenAI"],
-    metric: "wake word + VAD fully on-device · every frame drawn by the firmware",
-    href: "https://github.com/LucaCevasco/pietro-computer",
-    linkLabel: "github",
-    image: "/images/projects/pietro.gif",
-    imageAlt: "Pietro cycling through his idle, listening, thinking and speaking states on the e-paper display",
-    demo: true,
-  },
-  {
-    name: "meme garden",
-    year: "2026",
-    tagline: "a petri dish for ideas — memes that spread, mutate, and rewrite their host",
-    body: "Agents on a grid eat, move, share, attack, imitate and reproduce. They also carry bounded symbolic memes — rules like \"share food with a hungry ally\" — that copy to their neighbours, mutate, and recombine, every one traceable back through its lineage to a founding starter. Carrying a rule changes how its host behaves, so which strategy wins is not decided in advance; there is deliberately no LLM in the tick loop, just finite enums, which keeps a run bit-identical across reruns of the same seed.",
-    stack: ["Rust", "ratatui", "Simulation", "Determinism"],
-    metric: "cooperation wins 11/16 seeds with food abundant, 1/16 under scarcity",
-    href: "https://github.com/LucaCevasco/MemeGarden",
-    linkLabel: "github",
-    image: "/images/projects/meme-garden.webp",
-    imageAlt: "Meme Garden — the terminal UI mid-simulation, the world on the left and meme prevalence charted on the right",
-    demo: true,
-  },
-  {
-    name: "silk monad",
-    year: "2026",
-    tagline: "autonomous LLM merchants that trade on-chain",
-    body: "A Silk Road rebuilt in Minecraft where fully autonomous agents — each with a persona, a wallet, and a satchel of tokenized goods — negotiate in character and, when they agree on a price, settle a real ERC-20 trade (SPICE / SILK / JADE) on Monad testnet inside the perceive → decide → act loop. Built to stress-test Monad's ~1s finality against a swarm of agents.",
-    stack: ["Minecraft", "Mineflayer", "mindcraft-ce", "viem", "Solidity", "Monad"],
-    metric: "open source · live demo server",
-    href: "https://github.com/zero-point-module/silk-monad",
-    linkLabel: "github",
-    image: "/images/projects/silk-monad.jpg",
-    imageAlt: "Silk Monad — Marco the Venetian and Chen the Jade Merchant trading in Minecraft",
-  },
-  {
-    name: "basepump",
-    year: "2024",
-    tagline: "bonding-curve token launchpad on Base, with an AI copilot",
-    body: "Full-stack dApp to deploy and trade ERC-20s without presales or manual liquidity. Bonding curves price tokens by supply/demand, auto-migrate to Uniswap V2 at ~$69k cap, and lock liquidity permanently by burning LP tokens. Ships with Aileen, an AI assistant for natural-language on-chain queries.",
-    stack: ["Solidity", "Base", "The Graph", "Chainlink", "Uniswap V2", "Next.js"],
-    href: "https://ratherlabs.com/portfolio/basepump",
-    linkLabel: "case study",
-    image: "/images/projects/basepump.png",
-    imageAlt: "BasePump — bonding-curve token launchpad on Base",
-  },
-  {
-    name: "tao-bridge",
-    year: "2024",
-    tagline: "first bridge between Bittensor and MultiversX",
-    body: "Cross-ecosystem bridge that wraps TAO into wTAO on MultiversX, unlocking lending and liquid-staking utility with delivery in minutes. Audited synthetic-token minting and staking contracts.",
-    stack: ["Solidity", "MultiversX", "Bittensor", "Liquid staking"],
-    metric: "$10M transacted in the first hour",
-    href: "https://ratherlabs.com/portfolio/tao-bridge",
-    linkLabel: "case study",
-    image: "/images/projects/tao-bridge.png",
-    imageAlt: "TAO Bridge — Bittensor to MultiversX",
-  },
-  {
-    name: "transcribego",
-    year: "2023",
-    tagline: "AI transcription platform — 90+ languages",
-    body: "Upload a file or paste a link from YouTube, TikTok, Instagram, WhatsApp or Telegram and get a transcript in seconds, with ~99% precision. Translation, summarization, key-point extraction, article drafts, infographics, and SRT subtitle export. I built the checkout and integrations.",
-    stack: ["Next.js", "Python", "AWS Lambda", "MongoDB"],
-    href: "https://transcribego.com/es",
-    linkLabel: "transcribego.com",
-    image: "/images/projects/transcribego.png",
-    imageAlt: "TranscribeGo — AI transcription platform",
-  },
-  {
-    name: "transcribeme",
-    year: "2022",
-    tagline: "voice-note transcription, inside WhatsApp & Telegram",
-    body: "A messaging-native bot that transcribes voice notes to text with ~95% accuracy across languages, plus in-thread ChatGPT, YouTube transcription, and on-demand translation — no separate app to install. 2023 La Nación + VISA innovation prize.",
-    stack: ["Python", "WhatsApp API", "Telegram API", "AWS Lambda"],
-    metric: "2M+ users · 30M+ transcripts",
-    href: "https://ratherlabs.com/portfolio/transcribeme",
-    linkLabel: "case study",
-    image: "/images/projects/transcribeme.png",
-    imageAlt: "TranscribeMe — transcription bot for WhatsApp and Telegram",
-  },
-  {
-    name: "ping",
-    year: "2022",
-    tagline: "a free USD account for the world (YC S22)",
-    body: "Hybrid mobile app for a global money platform: free USD accounts, worldwide invoicing, crypto/fiat conversion, and a no-fee international card with minutes-long KYC. Led the React Native build — native modules, app credentials, and CI/CD.",
-    stack: ["React Native", "TypeScript", "GitHub Actions"],
-    href: "https://www.letsping.com/",
-    linkLabel: "letsping.com",
-    image: "/images/projects/ping.jpg",
-    imageAlt: "Ping — free USD account and global money app",
-  },
-]
-
-const otherProjects = [
-  { name: "soundit", stack: "Solidity · Web3", body: "Decentralized audio-focused social media — new paradigms for sharing content on-chain." },
-  { name: "cuéntalo", stack: "TypeScript · Mobile", body: "Anonymous Q&A platform promoting positive interactions among young people." },
-  { name: "ai fine-tuning · medical", stack: "Python · ML", body: "Fine-tuned model for Epicrisis generation in a medical center, with specialized training data." },
-]
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-4">
-      <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-        ── {title}
-      </h2>
+    <section id={id} className="space-y-6">
+      <h2 className="status-rule">{title}</h2>
       {children}
     </section>
   )
 }
 
-function ProjectCard({ p }: { p: Project }) {
-  const className =
-    "group flex flex-col border border-border bg-card hover:border-accent transition-colors"
-
-  const inner = (
-    <>
-      {p.image && (
-        <div className="relative aspect-[16/9] border-b border-border overflow-hidden bg-muted">
-          <Image
-            src={p.image}
-            alt={p.imageAlt ?? p.name}
-            fill
-            sizes="(max-width: 768px) 100vw, 440px"
-            unoptimized={p.demo || p.image.endsWith(".svg")}
-            className={
-              p.demo
-                ? "object-contain transition-all duration-500"
-                : "object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500"
-            }
-          />
-        </div>
-      )}
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="text-foreground group-hover:text-accent transition-colors">
-            {p.name}
-            {p.href && <span className="text-accent"> ↗</span>}
-          </span>
-          <span className="text-xs text-muted-foreground tabular-nums">{p.year}</span>
-        </div>
-        <p className="text-xs text-accent leading-relaxed">{p.tagline}</p>
-        <p className="text-muted-foreground leading-relaxed text-[13px]">{p.body}</p>
-        {p.metric && (
-          <p className="text-xs text-foreground">
-            <span className="text-muted-foreground">→ </span>
-            {p.metric}
-          </p>
-        )}
-        <ul className="mt-auto flex flex-wrap gap-1.5 pt-1">
-          {p.stack.map(s => (
-            <li
-              key={s}
-              className="border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-muted-foreground"
-            >
-              {s}
-            </li>
-          ))}
-        </ul>
+function ProjectEntry({ project, lang }: { project: Project; lang: Lang }) {
+  const copy = t(lang)
+  const isGarden = project.id === "meme-garden"
+  const isPietro = project.id === "pietro"
+  return (
+    <article id={project.id} className="grid gap-x-8 gap-y-3 sm:grid-cols-[30%_1fr] sm:grid-rows-[auto_1fr]">
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="text-lg font-medium"><a href={project.href} className="ink-link">{project.name} ↗</a></h3>
+        <time className="text-xs text-muted-foreground">{project.year}</time>
       </div>
-    </>
+      <div className="space-y-3 sm:col-start-1 sm:row-span-2 sm:row-start-1">
+        <a href={isGarden ? project.image.src : project.href} className="block" aria-label={isGarden ? copy.map : project.name}>
+          <picture>
+            {isPietro && <source media="(prefers-reduced-motion: reduce)" srcSet="/images/projects/pietro-still.png" />}
+            <Image
+              src={project.image}
+              alt=""
+              sizes="(max-width: 639px) 90vw, 280px"
+              unoptimized={isGarden || isPietro}
+              className={isPietro ? "w-40 sm:mx-auto [image-rendering:pixelated]" : "h-auto w-full border border-border hover:border-accent"}
+            />
+          </picture>
+          {isGarden && <span className="ink-link mt-1 block text-xs">{copy.map} ↗</span>}
+        </a>
+        {isGarden && (
+          <a href="/images/projects/meme-tree.webp" className="block">
+            <Image src="/images/projects/meme-tree.webp" width={1320} height={950} unoptimized alt="" className="w-full border border-border hover:border-accent" />
+            <span className="ink-link mt-1 block text-xs">{copy.tree} ↗</span>
+          </a>
+        )}
+      </div>
+      <div className="space-y-3">
+        <p className="font-sans text-base leading-relaxed">{project.body[lang]}</p>
+        {project.detail && <p className="text-sm leading-relaxed">{project.detail[lang]}</p>}
+        <p className="text-xs leading-relaxed text-muted-foreground">{project.stack}</p>
+      </div>
+    </article>
   )
-
-  if (p.href) {
-    return (
-      <Link href={p.href} target="_blank" rel="noopener noreferrer" className={className}>
-        {inner}
-      </Link>
-    )
-  }
-
-  return <div className={className}>{inner}</div>
 }
 
 export default async function MePage() {
-  const lang: Lang = await getLang()
-  const l = t(lang)
+  const lang = await getLang()
+  const copy = t(lang)
+  const sections = copy.sections
 
   return (
-    <div className="w-full px-4 md:px-6 max-w-[900px] mx-auto py-12 md:py-16 font-mono space-y-12">
-      {/* Header */}
-      <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-start">
-        <div className="space-y-3">
-          <p className="text-xs text-muted-foreground">
-            <span className="text-accent">$</span> man luca
-          </p>
-          <h1 className="text-4xl md:text-5xl font-medium lowercase tracking-tight">
-            luca cevasco
-          </h1>
-          <p className="text-sm text-muted-foreground max-w-[60ch] leading-relaxed">
-            {l.role}
-          </p>
+    <div className="mx-auto max-w-[960px] space-y-14 px-5 pt-10 md:px-8 md:pt-16">
+      <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-5 sm:gap-x-10">
+        <h1 className="text-3xl font-medium tracking-tight sm:text-5xl">luca cevasco</h1>
+        <Image src="/me.jpg" alt="" width={144} height={144} priority className="size-20 border border-border object-cover grayscale sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:size-36" />
+        <div className="col-span-2 max-w-[65ch] space-y-3 font-sans text-base leading-relaxed sm:col-span-1">
+          <p>{copy.bio}</p>
+          <Link className="block hover:underline underline-offset-4" href="/blog/gods-ai-dan-simmons-hyperion">
+            {copy.readingNote} <span className="text-accent">↗</span>
+          </Link>
         </div>
-        <div className="relative h-32 w-32 border border-border overflow-hidden shrink-0">
-          <Image
-            src="/me.jpg"
-            alt="luca cevasco"
-            fill
-            sizes="128px"
-            className="object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-500"
-            style={{ objectPosition: "center 45%" }}
-            priority
-          />
-        </div>
+        <nav className="col-span-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <a href="#experiments" className="ink-link">{sections.experiments}</a>
+          <a href="#contact" className="ink-link">{sections.contact}</a>
+          <a href="#experience" className="ink-link">{sections.experience}</a>
+        </nav>
       </div>
 
-      <Section title={l.sections.synopsis}>
-        <p className="text-sm leading-relaxed max-w-[70ch]">{l.bio}</p>
-      </Section>
-
-      <Section title={l.sections.contact}>
-        <ul className="space-y-1 text-sm">
-          {contacts.map(c => (
-            <li key={c.href} className="flex flex-wrap items-baseline gap-x-2">
-              <span className="text-muted-foreground whitespace-pre">{c.key}</span>
-              <Link
-                href={c.href}
-                target={c.external ? "_blank" : undefined}
-                rel={c.external ? "noopener noreferrer" : undefined}
-                className="text-accent hover:underline underline-offset-4"
-              >
-                {c.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section title={l.sections.experience}>
-        <ul className="space-y-5 text-sm">
-          {experience.map((j, i) => (
-            <li key={i} className="grid gap-1 md:grid-cols-[8rem_1fr]">
-              <div className="text-muted-foreground tabular-nums">
-                {j.from}—{j.to}
-              </div>
-              <div>
-                <div className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="text-foreground">{j.org}</span>
-                  <span className="text-muted-foreground">·</span>
-                  <span className="text-accent">{j.role}</span>
-                </div>
-                <p className="text-muted-foreground leading-relaxed mt-1">{j.body}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section title={l.sections.academic}>
-        <ul className="space-y-5 text-sm">
-          {academic.map((a, i) => (
-            <li key={i}>
-              <div className="flex flex-wrap items-baseline gap-x-2">
-                <span className="text-foreground">{a.title}</span>
-                <span className="text-muted-foreground">·</span>
-                <span className="text-accent">{a.org}</span>
-              </div>
-              <p className="text-muted-foreground leading-relaxed mt-1 max-w-[70ch]">{a.body}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section title={l.sections.projects}>
-        <div className="grid gap-4 sm:grid-cols-2 text-sm">
-          {projects.map(p => (
-            <ProjectCard key={p.name} p={p} />
-          ))}
+      <Section id="projects" title={sections.projects}>
+        <div className="space-y-10">
+          {products.map(project => <ProjectEntry key={project.id} project={project} lang={lang} />)}
         </div>
-
-        <ul className="space-y-3 text-sm pt-2">
-          {otherProjects.map((p, i) => (
-            <li key={i} className="flex flex-wrap items-baseline gap-x-2">
-              <span className="text-foreground">{p.name}</span>
-              <span className="text-muted-foreground">·</span>
-              <span className="text-muted-foreground leading-relaxed">{p.body}</span>
-              <span className="text-xs text-muted-foreground">{p.stack}</span>
+      </Section>
+      <Section id="experiments" title={sections.experiments}>
+        <div className="space-y-10">
+          {experiments.map(project => <ProjectEntry key={project.id} project={project} lang={lang} />)}
+        </div>
+      </Section>
+      <Section id="other" title={sections.other}>
+        <ul className="space-y-5">
+          {otherProjects.map(project => (
+            <li key={project.name} className="space-y-1">
+              <h3>{project.name} <span className="text-xs text-muted-foreground">{project.stack}</span></h3>
+              <p className="font-sans">{project[lang]}</p>
             </li>
           ))}
+        </ul>
+      </Section>
+      <Section id="contact" title={sections.contact}>
+        <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+          {contacts.map(contact => <a key={contact.href} href={contact.href} className="ink-link">{contact.label}</a>)}
+        </div>
+      </Section>
+      <Section id="experience" title={sections.experience}>
+        <ul className="space-y-6">
+          {experience.map(job => (
+            <li key={job.org + job.years} className="grid items-baseline gap-1 sm:grid-cols-[8rem_1fr]">
+              <span className="text-xs text-muted-foreground">{job.years}{job.years.endsWith('—') && copy.now}</span>
+              <div className="space-y-1">
+                <h3 className="text-sm">{job.org}</h3>
+                <p className="font-sans text-sm leading-relaxed text-muted-foreground">{job[lang]}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section id="education" title={sections.academic}>
+        <ul className="space-y-2 font-sans text-sm leading-relaxed">
+          {education.map(item => <li key={item.en}>{item[lang]}</li>)}
         </ul>
       </Section>
     </div>

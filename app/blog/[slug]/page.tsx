@@ -1,4 +1,6 @@
 import { getPostBySlug, localize } from "@/content/posts"
+import { experiments } from "@/content/projects"
+import { PostMeta } from "@/components/post-card"
 import { t } from "@/lib/i18n"
 import { getLang } from "@/lib/lang"
 import type { Metadata } from "next"
@@ -11,12 +13,6 @@ import * as React from "react"
 
 interface PageProps {
   params: Promise<{ slug: string }>
-}
-
-function isoDate(d: string) {
-  const parsed = new Date(d)
-  if (Number.isNaN(parsed.getTime())) return d
-  return parsed.toISOString().slice(0, 10)
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -32,61 +28,31 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound()
 
   const lang = await getLang()
-  const l = t(lang)
-  const { title, excerpt, content, lang: written } = localize(post, lang)
+  const copy = t(lang)
+  const { title, excerpt, content, projects, lang: written } = localize(post, lang)
 
   // Strip a leading H1 from the markdown body — the page already renders the title.
   const body = content.replace(/^\s*#\s+[^\n]+\n+/, "")
 
   return (
     <div className="w-full px-4 md:px-6 max-w-[800px] mx-auto py-10 md:py-16 font-mono">
-      {/* Breadcrumb */}
-      <nav className="text-xs text-muted-foreground mb-8">
-        <Link href="/blog" className="hover:text-accent transition-colors">
-          ← ls ../
-        </Link>
-        <span className="mx-2 opacity-40">·</span>
-        <span>~/tlzip/posts/{post.slug}.md</span>
+      <nav className="mb-8 text-sm">
+        <Link href="/blog" className="ink-link">← {copy.back}</Link>
       </nav>
 
-      {/* Hero image */}
-      {post.imageUrl && (
-        <div className="relative aspect-[16/9] w-full overflow-hidden border border-border mb-8">
-          <Image
-            src={post.imageUrl}
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 800px) 800px, 100vw"
-            className="object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-700"
-          />
+      <header className="mb-10 grid grid-cols-[1fr_6rem] items-center gap-5 border-b border-border pb-8 sm:grid-cols-[1fr_11rem] sm:gap-x-10">
+        <div className="space-y-4 sm:self-end">
+          <PostMeta post={post} lang={lang} />
+          <h1 lang={written} className="text-2xl font-medium leading-tight tracking-tight sm:text-4xl">{title}</h1>
         </div>
-      )}
-
-      {/* Meta */}
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted-foreground mb-4">
-        {post.categories.map(c => (
-          <span key={c}>{l.cat[c]}</span>
-        ))}
-        <span className="opacity-40">·</span>
-        <time dateTime={isoDate(post.date)} className="tabular-nums">
-          {isoDate(post.date)}
-        </time>
-        {written !== lang && (
-          <>
-            <span className="opacity-40">·</span>
-            <span className="text-accent">{l.onlyIn(written)}</span>
-          </>
-        )}
-      </div>
-
-      {/* Title */}
-      <h1 lang={written} className="text-3xl md:text-4xl font-medium leading-tight tracking-tight mb-4">
-        {title}
-      </h1>
-      <p lang={written} className="text-base text-muted-foreground leading-relaxed mb-10 max-w-[60ch]">
-        {excerpt}
-      </p>
+        <figure className="col-start-2 row-start-1 sm:row-span-2">
+          <a href={post.cover.source ?? post.cover.src.src} className="block text-xs text-muted-foreground hover:text-accent">
+            <Image src={post.cover.src} alt="" priority sizes="(min-width: 640px) 176px, 96px" className="mb-2 h-auto w-full" />
+            {post.cover.credit} ↗
+          </a>
+        </figure>
+        <p lang={written} className="col-span-2 self-start font-sans text-lg leading-relaxed sm:col-span-1">{excerpt}</p>
+      </header>
 
       {/* Body */}
       <article lang={written} className="font-sans text-base leading-[1.75]">
@@ -183,10 +149,19 @@ export default async function BlogPostPage({ params }: PageProps) {
         </ReactMarkdown>
       </article>
 
-      <div className="mt-16 pt-6 border-t border-border text-xs text-muted-foreground">
-        <Link href="/blog" className="hover:text-accent transition-colors">
-          ← {l.back}: ls ../
-        </Link>
+      {projects && (
+        <aside className="mt-12 space-y-5">
+          <h2 className="status-rule">{copy.related}</h2>
+          {experiments.filter(project => projects[project.id]).map(project => (
+            <Link key={project.id} href={`/me#${project.id}`} lang={written} className="group block text-sm leading-relaxed">
+              <span className="text-accent group-hover:underline underline-offset-4">{project.name} ↗</span>{" "}
+              {projects[project.id]}
+            </Link>
+          ))}
+        </aside>
+      )}
+      <div className="mt-12 border-t border-border pt-6 text-sm">
+        <Link href="/blog" className="ink-link">← {copy.back}</Link>
       </div>
     </div>
   )

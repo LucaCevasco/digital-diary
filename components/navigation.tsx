@@ -47,13 +47,13 @@ export default function Navigation({ lang }: { lang: Lang }) {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/90">
-      <div className="max-w-[1400px] mx-auto flex h-10 items-center gap-4 px-4 md:px-6 font-mono text-xs">
-        <Link href="/" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
+      <div className="page-width flex h-12 items-center gap-4 font-mono text-xs">
+        <Link href="/" className="flex min-w-0 items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
           <span className="text-accent">●</span>
-          <span>{breadcrumb(pathname)}</span>
+          <span className="truncate">{breadcrumb(pathname)}</span>
         </Link>
 
-        <nav className="ml-auto hidden md:flex items-center gap-1">
+        <nav className="ml-auto hidden shrink-0 md:flex items-center gap-1">
           {routes.map(r => {
             const active = isActive(r.href, pathname)
             return (
@@ -75,7 +75,7 @@ export default function Navigation({ lang }: { lang: Lang }) {
 
         <button
           onClick={() => setOpen(o => !o)}
-          className="ml-auto md:hidden text-muted-foreground hover:text-accent"
+          className="ml-auto h-10 shrink-0 md:hidden text-muted-foreground hover:text-accent"
           aria-label="toggle menu"
           aria-expanded={open}
         >
@@ -85,7 +85,7 @@ export default function Navigation({ lang }: { lang: Lang }) {
 
       {open && (
         <nav className="md:hidden border-t border-border bg-background">
-          <div className="max-w-[1400px] mx-auto px-4 py-3 flex flex-col gap-1 font-mono text-sm">
+          <div className="page-width py-3 flex flex-col gap-1 font-mono text-sm">
             {routes.map(r => {
               const active = isActive(r.href, pathname)
               return (

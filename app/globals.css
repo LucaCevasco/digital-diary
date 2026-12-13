@@ -61,6 +61,10 @@
     color: hsl(var(--foreground));
   }
 
+  main [id] {
+    scroll-margin-top: 4rem;
+  }
+
   ::selection {
     background-color: hsl(var(--accent));
     color: hsl(var(--accent-foreground));
@@ -73,15 +77,33 @@
 }
 
 @layer utilities {
+  .page-width {
+    width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2rem);
+  }
+
+  .ink-link {
+    color: hsl(var(--accent));
+    text-decoration: underline;
+    text-decoration-color: hsl(var(--accent) / 0.38);
+    text-underline-offset: 0.25em;
+  }
+  .ink-link:hover {
+    text-decoration-color: currentColor;
+  }
+
   /* ── section ─────────────────── view all → */
   .status-rule {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
+    flex-wrap: wrap;
     width: 100%;
     color: hsl(var(--muted-foreground));
     font-family: var(--font-mono);
-    font-size: 0.875rem;
+    font-size: clamp(0.75rem, 2.7vw, 0.875rem);
   }
   .status-rule::before,
   .status-rule::after {
@@ -90,7 +112,7 @@
     border-top: 1px solid hsl(var(--border));
   }
   .status-rule::before {
-    flex: 0 0 1.5rem;
+    flex: 0 0 1rem;
   }
   /* trailing content belongs after the rule, not next to the label */
   .status-rule > a,
@@ -123,6 +145,9 @@
   .kbd > b {
     color: hsl(var(--accent));
     font-weight: 500;
+  }
+  .kbd[aria-pressed="true"] {
+    color: hsl(var(--accent));
   }
   .kbd[data-active="true"] {
     color: hsl(var(--accent-foreground));

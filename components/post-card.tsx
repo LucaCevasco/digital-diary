@@ -1,71 +1,43 @@
-import Link from "next/link"
 import Image from "next/image"
+import Link from "next/link"
 import { localize, type Post } from "@/content/posts"
 import { t, type Lang } from "@/lib/i18n"
 
-export function isoDate(d: string) {
-  const parsed = new Date(d)
-  if (Number.isNaN(parsed.getTime())) return d
-  return parsed.toISOString().slice(0, 10)
-}
+type PostProps = { post: Post; lang: Lang }
 
-export function PostCard({ post, lang }: { post: Post; lang: Lang }) {
-  const { title, excerpt, lang: written } = localize(post, lang)
-  const l = t(lang)
+export function PostMeta({ post, lang }: PostProps) {
+  const copy = t(lang)
+  const { lang: written } = localize(post, lang)
 
   return (
-    <Link
-      href={`/blog/${post.slug}`}
-      className="group block border border-border bg-card hover:border-accent transition-colors"
-    >
-      {post.imageUrl && (
-        <div className="relative aspect-[3/2] overflow-hidden border-b border-border bg-background">
-          <Image
-            src={post.imageUrl}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-            className="object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500"
-          />
-        </div>
-      )}
-      <div className="p-4 space-y-3 font-mono">
-        <header className="flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            {post.categories.map(c => (
-              <span key={c}>{l.cat[c]}</span>
-            ))}
-            {written !== lang && (
-              <>
-                <span className="opacity-40">·</span>
-                <span className="text-accent">{l.onlyIn(written)}</span>
-              </>
-            )}
-          </div>
-          <time dateTime={isoDate(post.date)} className="tabular-nums shrink-0">
-            {isoDate(post.date)}
-          </time>
-        </header>
+    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted-foreground">
+      <time dateTime={post.date}>{post.date}</time>
+      <span>{post.categories.map(category => copy.cat[category]).join(" / ")}</span>
+      {written !== lang && <span className="text-accent">{copy.onlyIn(written)}</span>}
+    </div>
+  )
+}
 
-        <h3
-          lang={written}
-          className="text-base md:text-lg font-medium leading-snug text-foreground group-hover:text-accent transition-colors"
-        >
+export function PostCard({ post, lang, heading: Heading = "h2" }: PostProps & { heading?: "h2" | "h3" }) {
+  const { title, excerpt, lang: written } = localize(post, lang)
+
+  return (
+    <Link href={`/blog/${post.slug}`} className="group grid grid-cols-[5.5rem_1fr] items-start gap-x-5 gap-y-3 sm:grid-cols-[9rem_1fr] sm:items-center sm:gap-x-8">
+      <Image
+        src={post.cover.src}
+        alt=""
+        sizes="(min-width: 640px) 144px, 88px"
+        className="aspect-[4/5] w-full border border-border object-cover object-[center_25%] group-hover:border-accent sm:row-span-2"
+      />
+      <div className="space-y-3 self-end">
+        <PostMeta post={post} lang={lang} />
+        <Heading lang={written} className="text-lg font-medium leading-snug tracking-tight group-hover:text-accent sm:text-2xl">
           {title}
-        </h3>
-
-        <p lang={written} className="text-[13px] text-muted-foreground leading-relaxed line-clamp-3">
-          {excerpt}
-        </p>
-
-        <div className="pt-2 text-xs flex items-center gap-1">
-          <span className="text-muted-foreground">$</span>
-          <span className="text-accent group-hover:underline underline-offset-4">
-            cat {post.slug}.md
-          </span>
-          <span className="text-muted-foreground opacity-60">↵</span>
-        </div>
+        </Heading>
       </div>
+      <p lang={written} className="col-span-2 max-w-[65ch] self-start font-sans text-base leading-relaxed sm:col-span-1">
+        {excerpt}
+      </p>
     </Link>
   )
 }

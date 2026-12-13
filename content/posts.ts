@@ -2,12 +2,20 @@
 // language the reader picked, and falls back to whatever it was written in.
 
 import { LANGS, type Lang } from '@/lib/i18n'
+import type { ExperimentId } from '@/content/projects'
+import type { StaticImageData } from 'next/image'
+import melencolia from '@/public/images/posts/melencolia-durero.webp'
+import drawbridge from '@/public/images/posts/piranesi-drawbridge.webp'
+import aeolipile from '@/public/images/posts/heron-aeolipile.webp'
+import keats from '@/public/images/posts/keats-severn-scott.webp'
+import bookworm from '@/public/images/posts/spitzweg-bookworm.webp'
 
 export type PostCategory = 'technology' | 'thinking' | 'literature'
 
 export type PostBody = {
   title: string
   excerpt: string
+  projects?: Partial<Record<ExperimentId, string>>
   content: string // markdown
 }
 
@@ -16,7 +24,7 @@ export interface Post {
   slug: string
   date: string
   categories: PostCategory[]
-  imageUrl?: string
+  cover: { src: StaticImageData; credit: string; source?: string }
   featured?: boolean
   /** At least one language. Missing ones fall back in `localize()`. */
   body: Partial<Record<Lang, PostBody>>
@@ -28,12 +36,20 @@ export const posts: Post[] = [
     slug: 'panico-ingenieros-olvidaron-crear',
     date: '2026-10-12',
     categories: ['technology', 'thinking'],
-    imageUrl: '/images/posts/melencolia-durero.webp',
+    cover: {
+      src: melencolia,
+      credit: 'Albrecht Dürer, Melencolia I (1514)',
+    },
     featured: true,
     body: {
       es: {
-        title: 'El pánico de los ingenieros que olvidaron qué significa crear',
-        excerpt: 'Algunas personas que hacían solo copy paste de requerimientos están descubriendo que el valor nunca estuvo ahí. La automatización nos librará de lo mecánico y nos devolverá lo humano.',
+        title: 'Pierre Menard, programador',
+        excerpt: 'En el cuento de Borges, Menard escribe el mismo Quijote que Cervantes. ¿Qué cambia si una máquina y yo escribimos el mismo programa?',
+        projects: {
+          pietro: 'Para que Pietro reconociera su nombre tuve que hacerle lugar en la memoria del chip.',
+          'meme-garden': 'Programé una simulación para observar cómo se transmiten las conductas entre agentes.',
+          'silk-monad': 'Armé un mercado en Minecraft donde los vendedores regatean entre ellos.',
+        },
         content: `Estamos viendo un pánico general en la creación de contenido ingenieril y científico, y esto se está viendo inclusive en la matemática. Hasta llegué a leer personas preocupadas porque la matemática podría no existir más en 50 años.
 
 Me pregunto, para esas personas, ¿qué significaba la matemática en primer lugar? Como para los ingenieros de software que se preocupan por su trabajo… ¿qué significaba crear software en primer lugar?
@@ -81,8 +97,13 @@ Porque si algo nos permite esta nueva capacidad de resolver problemas, es justam
 Y bloque a bloque, creo que todos podemos construir un panorama mucho más bello.`,
       },
       en: {
-        title: 'The panic of engineers who forgot what it means to create',
-        excerpt: 'Some people who were only copy-pasting requirements are discovering that the value was never there. Automation will free us from the mechanical and give us back the human.',
+        title: 'Pierre Menard, Programmer',
+        excerpt: 'In Borges’s story, Menard writes the same Don Quixote as Cervantes. What changes if a machine and I write the same program?',
+        projects: {
+          pietro: 'I had to make room on the chip for Pietro to recognize his name.',
+          'meme-garden': 'I built a simulation to see how behaviors spread from one agent to another.',
+          'silk-monad': 'I made a Minecraft market where the merchants haggle with each other.',
+        },
         content: `We are seeing a general panic around engineering and scientific work, and it is showing up even in mathematics. I have even read people worried that mathematics might no longer exist in 50 years.
 
 I wonder, for those people, what did mathematics mean in the first place? Same for the software engineers worried about their jobs… what did creating software mean in the first place?
@@ -136,12 +157,18 @@ And block by block, I believe we can all build a much more beautiful landscape.`
     slug: 'fin-de-la-eternidad-asimov-viajes-tiempo',
     date: '2026-06-03',
     categories: ['literature', 'thinking'],
-    imageUrl: '/images/posts/eternidad-asimov.webp',
-    featured: true,
+    cover: {
+      src: drawbridge,
+      credit: 'G. B. Piranesi, Carceri d’invenzione, VII (1761)',
+      source: 'https://commons.wikimedia.org/wiki/File:Piranesi9c.jpg',
+    },
     body: {
       es: {
-        title: 'El fin de la eternidad: por qué los viajes en el tiempo necesitan una realidad invariable',
-        excerpt: 'Una reflexión a partir de la novela de Isaac Asimov sobre cómo los viajes en el tiempo solo serían posibles si se disparan desde un punto de realidad invariable, lejos de la entropía de las realidades infinitas',
+        title: '¿Desde dónde se cambia el pasado?',
+        excerpt: 'Lo que me inquieta de El fin de la eternidad de Asimov es el lugar al que vuelven los viajeros. Algo tiene que quedar fuera del alcance de sus propias correcciones.',
+        projects: {
+          'meme-garden': 'Puedo repetir la misma simulación con distinta cantidad de alimento y comparar los resultados.',
+        },
         content: `*El fin de la eternidad*, de Isaac Asimov, cuenta cómo un mundo desarrolla una realidad invariable dentro de un campo temporal y, desde ese contexto, modifica las realidades variables de distintos siglos para manejar y generar cambios dentro de las sociedades.
 
 Me parece muy interesante, y me hizo pensar en cómo los viajes en el tiempo solamente podrían ser posibles si existen realidades temporales variables: realidades de tiempo que puedan ser modificadas y que generen distintas realidades, ya sean distintas líneas, superposiciones o reemplazos/sustituciones de esas realidades.
@@ -161,11 +188,18 @@ Entonces, la única forma en que estos viajes en el tiempo serían posibles, sin
     slug: 'energy-liberator-hellenistic-digital-era',
     date: '2024-11-14',
     categories: ['technology', 'thinking'],
-    imageUrl: '/images/posts/hellenic.webp',
+    cover: {
+      src: aeolipile,
+      credit: 'Heron’s Eolipile, The Science-History of the Universe (1910)',
+      source: 'https://commons.wikimedia.org/wiki/File:Heron%27s_Eolipile.jpg',
+    },
     body: {
       en: {
-        title: 'Energy as a Liberator: From the Hellenistic World to the Digital Era',
-        excerpt: 'A reflection on how energy has shaped human freedom throughout history, from ancient slavery to modern technological liberation',
+        title: 'Who gets to stop working when a machine starts?',
+        excerpt: 'Hero of Alexandria made a sphere spin with steam. I keep coming back to the distance between making it spin and freeing someone from a day of labor.',
+        projects: {
+          'meme-garden': 'I wanted to see whether agents would still share energy as their own reserves ran low.',
+        },
         content: `# Energy as a Liberator: From the Hellenistic World to the Digital Era
 
 The history of humanity is, in many ways, the story of our relationship with energy. From the earliest tools to today's complex digital networks, energy has been the driving force propelling progress. But it has also been a chain that keeps us bound to rigid social structures.
@@ -211,8 +245,11 @@ Footnote: I don’t usually post much here, but lately my studies of history alo
 `,
       },
       es: {
-        title: 'La energía como liberadora: del mundo helenístico a la era digital',
-        excerpt: 'Una reflexión sobre cómo la energía ha moldeado la libertad humana a lo largo de la historia, desde la esclavitud antigua hasta la liberación tecnológica moderna',
+        title: 'Cuando arranca una máquina, ¿quién deja de trabajar?',
+        excerpt: 'Herón de Alejandría hizo girar una esfera con vapor. Me interesa la distancia entre hacerla girar y ahorrarle a alguien una jornada de trabajo.',
+        projects: {
+          'meme-garden': 'Quería ver si los agentes seguían compartiendo energía cuando sus propias reservas bajaban.',
+        },
         content: `# La energía como liberadora: del mundo helenístico a la era digital
 
 La historia de la humanidad es, en muchos sentidos, la historia de nuestra relación con la energía. Desde las primeras herramientas hasta las complejas redes digitales de hoy, la energía ha sido la fuerza motriz que impulsa el progreso. Pero también ha sido una cadena que nos mantiene atados a estructuras sociales rígidas.
@@ -264,12 +301,18 @@ No suelo publicar mucho por aca, pero últimamente mis estudios de historia en p
     slug: 'gods-ai-dan-simmons-hyperion',
     date: '2024-06-06',
     categories: ['literature', 'technology', 'thinking'],
-    imageUrl: '/images/posts/hyperion.webp',
-    featured: true,
+    cover: {
+      src: keats,
+      credit: 'John Keats, Joseph Severn / W. B. Scott (1878)',
+      source: 'https://commons.wikimedia.org/wiki/File:Portrait_of_John_Keats_drawn_by_Joseph_Severn_and_etched_by_W._B._Scott.jpg',
+    },
     body: {
       en: {
-        title: 'Gods and AI in Dan Simmons\' Hyperion: The Battle Between Technology and Human Will',
-        excerpt: 'An exploration of how Hyperion presents the conflict between artificial intelligence and human creativity through the symbolic figures of the Shrike and John Keats',
+        title: 'Why does Hyperion need a poet?',
+        excerpt: 'I don’t think we’ve stopped making gods. We’ve started calling them institutions, money and technology. Dan Simmons puts John Keats up against one of them.',
+        projects: {
+          pietro: 'I built a digital pet that recognizes its name and responds by voice.',
+        },
         content: `# Gods and AI in Dan Simmons' Hyperion: The Battle Between Technology and Human Will
 
 Dan Simmons begins narrating "Hyperion" in its first part (although it is a lie that there are two books; it must be a division for editorial reasons that should not have existed), how several members of a pilgrimage were guided to it, and what brought them to that moment and that path.
@@ -319,12 +362,15 @@ As we navigate our own accelerating technological landscape, "Hyperion" remains 
     slug: 'alma-libros-carlos-ruiz-zafon',
     date: '2024-06-05',
     categories: ['literature'],
-    imageUrl: '/images/posts/carlos.jpeg',
-    featured: true,
+    cover: {
+      src: bookworm,
+      credit: 'Carl Spitzweg, Der Bücherwurm',
+      source: 'https://commons.wikimedia.org/wiki/File:Carl_Spitzweg_-_%22The_Bookworm%22.jpg',
+    },
     body: {
       es: {
-        title: 'El alma de los libros según Carlos Ruiz Zafón',
-        excerpt: 'Una reflexión sobre cómo el autor de La Sombra del Viento nos muestra que los libros son más que simples objetos',
+        title: '¿Quién cuida un libro cuando ya nadie lo lee?',
+        excerpt: 'En La sombra del viento, Daniel sale del Cementerio de los Libros Olvidados con un libro a su cargo. Me gusta esa inversión de Zafón: el lector también le debe algo al libro.',
         content: `Carlos Ruiz Zafón, uno de los autores más emblemáticos de la literatura contemporánea, supo capturar la esencia mística y el poder transformador de los libros en su obra maestra, *La Sombra del Viento*. En este libro, Zafón no solo nos relata una fascinante historia, sino que también nos sumerge en un universo donde los libros tienen alma, evocando la idea de que cada libro es un ser vivo con una historia única que contar y un poder incalculable para influir en nuestras vidas.
 
 Zafón nos transporta a la Barcelona de posguerra, donde Daniel Sempere, el joven protagonista, descubre un libro olvidado en el Cementerio de los Libros Olvidados. Este hallazgo no solo cambia su vida, sino que también nos invita a reflexionar sobre la inmortalidad de la literatura y su capacidad para trascender el tiempo y las circunstancias. La obra de Zafón nos recuerda que los libros son más que simples objetos; son portales a otros mundos, a otras épocas, y a otras vidas.
@@ -344,8 +390,6 @@ export const byDate = (a: Post, b: Post) =>
 
 /** Newest first. */
 export const sortedPosts = [...posts].sort(byDate)
-
-export const featuredPosts = sortedPosts.filter(p => p.featured)
 
 export const getPostBySlug = (slug: string) => posts.find(p => p.slug === slug)
 
