@@ -24,8 +24,8 @@ const dict = {
     all: 'all',
     onlyIn: (lang: Lang) => lang === 'es' ? 'in Spanish' : 'in English',
     back: 'all essays',
-    bio: 'I make software. At Ping I worked on getting paid across borders. At TranscribeMe I worked on reading a voice note instead of having to listen to it.',
-    readingNote: 'I like reading history and science fiction. I wrote about what John Keats is doing in Hyperion.',
+    role: 'software engineer with a product head — crypto, mobile and AI, mostly the parts people actually touch.',
+    bio: 'i build product at startups that got noticed: ping (y combinator s22) and transcribeme, the one that passed 2m users and won the la nación + visa innovation prize in 2023. the work i like is the kind that does not exist yet — bonding-curve launchpads, the first bridge between bittensor and multiversx, autonomous agents settling trades on-chain in the early days of AI— shipped as something a person can actually use, not a demo. typescript, rust and solidity pay the bills; the rest of my time goes to history and science fiction.',
     now: 'now',
     sections: {
       contact: 'contact',
@@ -59,8 +59,8 @@ const dict = {
     all: 'todo',
     onlyIn: (lang: Lang) => lang === 'en' ? 'en inglés' : 'en español',
     back: 'todos los ensayos',
-    bio: 'Hago software. En Ping trabajé para que pudieras cobrar del exterior. En TranscribeMe, para que pudieras leer un audio sin tener que escucharlo.',
-    readingNote: 'Me gusta leer historia y ciencia ficción. Acá escribí sobre qué hace John Keats en Hyperion.',
+    role: 'software engineer con cabeza de producto — crypto, mobile y AI, casi siempre la parte que el usuario toca.',
+    bio: 'hago producto en startups que se hicieron notar: ping (y combinator s22) y transcribeme, la cual pasó los 2m de usuarios y ganó el premio a la innovación de la nación + visa en 2023. lo que más me gusta es trabajar lo que todavía no existe —anteriormente, launchpads con bonding curves, el primer bridge entre bittensor y multiversx, agentes autónomos cerrando trades on-chain en los primeros momentos de la AI— pero terminado como algo que alguien realmente disfrute usar. suelo trabajar con typescript, solidity y rust; el resto del tiempo va a historia y ciencia ficción.',
     now: 'hoy',
     sections: {
       contact: 'contacto',

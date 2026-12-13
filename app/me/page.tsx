@@ -1,5 +1,4 @@
 import Image from "next/image"
-import Link from "next/link"
 import { experiments, otherProjects, products, type Project } from "@/content/projects"
 import { t, type Lang } from "@/lib/i18n"
 import { getLang } from "@/lib/lang"
@@ -123,12 +122,8 @@ export default async function MePage() {
       <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-5 sm:gap-x-10">
         <h1 className="text-3xl font-medium tracking-tight sm:text-5xl">luca cevasco</h1>
         <Image src="/me.jpg" alt="" width={144} height={144} priority className="size-20 border border-border object-cover grayscale sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:size-36" />
-        <div className="col-span-2 max-w-[65ch] space-y-3 font-sans text-base leading-relaxed sm:col-span-1">
-          <p>{copy.bio}</p>
-          <Link className="block hover:underline underline-offset-4" href="/blog/gods-ai-dan-simmons-hyperion">
-            {copy.readingNote} <span className="text-accent">↗</span>
-          </Link>
-        </div>
+        <p className="col-span-2 max-w-[60ch] text-sm leading-relaxed text-muted-foreground sm:col-span-1">{copy.role}</p>
+        <p className="col-span-2 max-w-[70ch] font-sans text-base leading-relaxed">{copy.bio}</p>
         <nav className="col-span-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <a href="#experiments" className="ink-link">{sections.experiments}</a>
           <a href="#contact" className="ink-link">{sections.contact}</a>

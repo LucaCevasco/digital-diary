@@ -46,9 +46,9 @@ export const posts: Post[] = [
         title: 'Pierre Menard, programador',
         excerpt: 'En el cuento de Borges, Menard escribe el mismo Quijote que Cervantes. ¿Qué cambia si una máquina y yo escribimos el mismo programa?',
         projects: {
-          pietro: 'Para que Pietro reconociera su nombre tuve que hacerle lugar en la memoria del chip.',
-          'meme-garden': 'Programé una simulación para observar cómo se transmiten las conductas entre agentes.',
-          'silk-monad': 'Armé un mercado en Minecraft donde los vendedores regatean entre ellos.',
+          pietro: 'Las expresiones de Pietro están dibujadas en blanco y negro, píxel por píxel.',
+          'meme-garden': 'En esta simulación se puede seguir el recorrido de una idea entre generaciones de agentes.',
+          'silk-monad': 'En la Ruta de la Seda de Minecraft, los mercaderes negocian por su cuenta.',
         },
         content: `Estamos viendo un pánico general en la creación de contenido ingenieril y científico, y esto se está viendo inclusive en la matemática. Hasta llegué a leer personas preocupadas porque la matemática podría no existir más en 50 años.
 
@@ -100,9 +100,9 @@ Y bloque a bloque, creo que todos podemos construir un panorama mucho más bello
         title: 'Pierre Menard, Programmer',
         excerpt: 'In Borges’s story, Menard writes the same Don Quixote as Cervantes. What changes if a machine and I write the same program?',
         projects: {
-          pietro: 'I had to make room on the chip for Pietro to recognize his name.',
-          'meme-garden': 'I built a simulation to see how behaviors spread from one agent to another.',
-          'silk-monad': 'I made a Minecraft market where the merchants haggle with each other.',
+          pietro: 'Pietro’s expressions are drawn pixel by pixel in black and white.',
+          'meme-garden': 'You can follow a single idea across generations of agents in this simulation.',
+          'silk-monad': 'The merchants on this Minecraft Silk Road negotiate their own deals.',
         },
         content: `We are seeing a general panic around engineering and scientific work, and it is showing up even in mathematics. I have even read people worried that mathematics might no longer exist in 50 years.
 
@@ -198,7 +198,7 @@ Entonces, la única forma en que estos viajes en el tiempo serían posibles, sin
         title: 'Who gets to stop working when a machine starts?',
         excerpt: 'Hero of Alexandria made a sphere spin with steam. I keep coming back to the distance between making it spin and freeing someone from a day of labor.',
         projects: {
-          'meme-garden': 'I wanted to see whether agents would still share energy as their own reserves ran low.',
+          'meme-garden': 'In Meme Garden, sharing energy is a habit agents can pick up from their neighbors.',
         },
         content: `# Energy as a Liberator: From the Hellenistic World to the Digital Era
 
@@ -248,7 +248,7 @@ Footnote: I don’t usually post much here, but lately my studies of history alo
         title: 'Cuando arranca una máquina, ¿quién deja de trabajar?',
         excerpt: 'Herón de Alejandría hizo girar una esfera con vapor. Me interesa la distancia entre hacerla girar y ahorrarle a alguien una jornada de trabajo.',
         projects: {
-          'meme-garden': 'Quería ver si los agentes seguían compartiendo energía cuando sus propias reservas bajaban.',
+          'meme-garden': 'En Meme Garden, compartir energía es una costumbre que los agentes pueden aprender de sus vecinos.',
         },
         content: `# La energía como liberadora: del mundo helenístico a la era digital
 
@@ -311,7 +311,7 @@ No suelo publicar mucho por aca, pero últimamente mis estudios de historia en p
         title: 'Why does Hyperion need a poet?',
         excerpt: 'I don’t think we’ve stopped making gods. We’ve started calling them institutions, money and technology. Dan Simmons puts John Keats up against one of them.',
         projects: {
-          pietro: 'I built a digital pet that recognizes its name and responds by voice.',
+          pietro: 'Pietro is a digital pet with a voice and a single eye on an e-paper screen.',
         },
         content: `# Gods and AI in Dan Simmons' Hyperion: The Battle Between Technology and Human Will
 
